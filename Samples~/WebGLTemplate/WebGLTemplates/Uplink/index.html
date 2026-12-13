@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0d10; }
+      #unity-canvas { width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <!--
+      Uplink's TypeScript SDK, bundled as one ES module (uplink-sdk.js beside this file: see README.md here), loaded
+      as window.UplinkSDK before the player starts, for Plugins/WebGL/uplink.jslib. The page must be served over HTTPS
+      (or from localhost) for the microphone.
+    -->
+    <script type="module">
+      import * as UplinkSDK from './uplink-sdk.js';
+      window.UplinkSDK = UplinkSDK;
+      const loader = document.createElement('script');
+      loader.src = 'Build/{{{ LOADER_FILENAME }}}';
+      loader.onload = () => {
+        createUnityInstance(document.querySelector('#unity-canvas'), {
+          dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+          frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+          codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+          streamingAssetsUrl: 'StreamingAssets',
+          companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+          productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+          productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        }).catch((e) => alert(e));
+      };
+      document.body.appendChild(loader);
+    </script>
+  </body>
+</html>

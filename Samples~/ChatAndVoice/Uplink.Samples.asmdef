@@ -1,0 +1,14 @@
+{
+    "name": "Uplink.Samples",
+    "rootNamespace": "Uplink.Samples",
+    "references": ["Uplink.Runtime"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

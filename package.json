@@ -1,0 +1,27 @@
+{
+  "name": "com.uplinkmessenger.uplink",
+  "version": "0.1.0",
+  "displayName": "Uplink",
+  "description": "In-game text and voice chat over Uplink: sealed end to end, through Uplink's relays. A client component polled once a frame, a speaker component per player for 3D voice, the microphone from Unity's Microphone, and a WebGL bridge to the TypeScript SDK.",
+  "unity": "2021.3",
+  "documentationUrl": "https://satellite.im/docs/sdk/",
+  "license": "MIT",
+  "licensesUrl": "https://github.com/UplinkMessenger/uplink-unity/blob/main/LICENSE.md",
+  "keywords": ["uplink", "chat", "voice", "e2ee", "multiplayer"],
+  "author": {
+    "name": "Uplink",
+    "url": "https://satellite.im"
+  },
+  "samples": [
+    {
+      "displayName": "Chat and voice",
+      "description": "A scene that connects, makes or joins a space, chats, and comes into its call with a speaker placed for each player.",
+      "path": "Samples~/ChatAndVoice"
+    },
+    {
+      "displayName": "WebGL template",
+      "description": "A WebGL template that loads the Uplink TypeScript SDK for the WebGL bridge.",
+      "path": "Samples~/WebGLTemplate"
+    }
+  ]
+}
