@@ -21,12 +21,7 @@ namespace Uplink.Editor
             }
             else if (!string.IsNullOrEmpty(b.keyPref) && PlayerPrefs.HasKey(b.keyPref))
             {
-                EditorGUILayout.HelpBox($"A key is kept in PlayerPrefs \"{b.keyPref}\".", MessageType.None);
-                if (GUILayout.Button("Forget the kept key (a new identity next run)"))
-                {
-                    PlayerPrefs.DeleteKey(b.keyPref);
-                    PlayerPrefs.Save();
-                }
+                EditorGUILayout.HelpBox("An older player key needs migration. Call SelectPlayer with a protected store and migrateLegacy enabled for the correct player.", MessageType.Warning);
             }
         }
     }

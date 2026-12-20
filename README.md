@@ -52,8 +52,8 @@ public class Lobby : MonoBehaviour
 }
 ```
 
-- **`UplinkClientBehaviour`** ("Uplink Client"): makes the client with the player's key (kept in PlayerPrefs, or set
-  `Secret` yourself), connects, and calls `Poll` every Update. Every event is raised there, on the main thread.
+- **`UplinkClientBehaviour`** ("Uplink Client"): creates a session-only identity by default, connects, and calls
+  `Poll` every Update. Every event is raised there, on the main thread.
 - **`UplinkClient`**: spaces (`CreateSpace`, `JoinSpace`, `SpaceLink`), chat (`Send`, `Edit`, `Delete`, `SetTyping`,
   `Approve` for what the automod holds), members (`Members`, `MuteMember`, `Block`, `MuteForEveryone`, `Ban`), voice
   (`JoinCall`, `SetMuted`, `SetPushToTalk`, `SetTalkKey`, `IsTalking`).
@@ -63,6 +63,21 @@ public class Lobby : MonoBehaviour
 
 Samples (Package Manager › Uplink › Samples): **Chat and voice**, a scene with all of it; **WebGL template**, the page
 that loads the TypeScript SDK for WebGL builds.
+
+## Player identity
+
+A new client gets a temporary key for this session. Restarting gives the player a different identity, with different
+roles and permissions. Use a persistent identity for an owner or moderator. Set `connectOnStart` to false and call
+`SelectPlayer(playerId, protectedStore)` before subscribing to client events and connecting. Implement
+`IUplinkPlayerKeyStore` using the platform's protected credential storage. `Load` returns null only for a new player.
+It must throw if the store cannot be read. `TryCreate` must save durably without overwriting an existing entry.
+The component verifies the saved value before using it. Call `SignOut()` when switching players. Alternatively, a game
+that already manages a protected identity can supply `Secret` before Awake.
+
+If the old `keyPref` still exists in PlayerPrefs, automatic sign-in stops. Confirm which player owns that key and call
+`SelectPlayer(playerId, protectedStore, migrateLegacy: true)`. The component removes the old entry after verifying
+the protected copy. An unavailable store or conflicting key leaves the old entry in place. `StartSession()` explicitly
+starts a guest session without changing the previous key.
 
 ## What works and what is stubbed
 

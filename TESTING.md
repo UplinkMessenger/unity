@@ -91,7 +91,17 @@ localhost. Its voice needs the TypeScript SDK's `SpaceCall` (branch `claude/voic
   `UplinkChatSample` to an empty GameObject: it adds everything else, a camera and an AudioListener included.
 - **Install from git:** the native libraries aren't committed yet. A release commits each with its `.meta` (Editor +
   its platform), since a git package is read-only and Unity won't make one.
-- **Keys** are kept in PlayerPrefs, which is plain text in the registry on Windows. A game with its own save should set
-  `UplinkClientBehaviour.Secret` itself.
+- **Keys** are session-only by default. See the [player identity guide](README.md#player-identity) before testing upgrades.
 - **Blocks** are kept only while the client is: set them again on start.
 - Not built or tried: macOS, Linux, iOS, Android players, IL2CPP, and WebGL.
+
+## Identity regression checks
+
+Run `dotnet run --project "Tests~/Identity/Identity.csproj"` with .NET 8. This compiles the component against
+small stand-ins for Unity and the native client. Repeat with the platform's real credential provider in a test player.
+
+1. Start twice with no prior key. Check the ids differ and no key appears in PlayerPrefs.
+2. Select two distinct player profiles. Sign out and check that each profile gets its own original id on restart.
+3. Try an unavailable store, a corrupt entry and a failed save. The client must stay disconnected.
+4. Seed a disposable old PlayerPrefs key. Check that migration preserves it on failure and removes it only after
+   the protected copy is read back. Confirm a conflicting protected key remains intact.
