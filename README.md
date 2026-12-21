@@ -1,4 +1,4 @@
-[![Uplink for Unity · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/unity.svg)](https://uplinkmessenger.com/tests/?repo=uplink-unity)
+[![Uplink for Unity · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/unity.svg)](https://uplinkmessenger.com/tests/?repo=unity)
 
 Bring a Uplink space into your Unity game so players can chat with friends in the app.
 
