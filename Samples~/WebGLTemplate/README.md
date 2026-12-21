@@ -4,7 +4,7 @@ On WebGL the package runs over Uplink's TypeScript SDK in the page (Plugins/WebG
 
 1. Move `WebGLTemplates/` from this sample into your project's `Assets/` (Unity only finds templates in
    `Assets/WebGLTemplates/`), then pick **Uplink** in Player Settings › WebGL › Resolution and Presentation.
-2. Bundle the SDK into one ES module beside `index.html`, from `UplinkMessenger/uplink-sdk`:
+2. Bundle the SDK into one ES module beside `index.html`, from `UplinkMessenger/sdk`:
 
    ```sh
    cd js && npm install && npx esbuild src/index.ts --bundle --format=esm --outfile=<project>/Assets/WebGLTemplates/Uplink/uplink-sdk.js

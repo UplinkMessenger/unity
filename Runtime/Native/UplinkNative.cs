@@ -1,6 +1,6 @@
 #if !(UNITY_WEBGL && !UNITY_EDITOR)
 // Not in a WebGL player: there the TypeScript SDK stands in (WebGL/WebGLBackend.cs).
-// The C interface (uplink.h in UplinkMessenger/uplink-sdk, ffi/include), as P/Invoke. Keep in step with the header:
+// The C interface (uplink.h in UplinkMessenger/sdk, ffi/include), as P/Invoke. Keep in step with the header:
 // UplinkNative.AbiVersion must equal its UPLINK_ABI_VERSION.
 
 using System;

@@ -40,7 +40,7 @@ namespace Uplink.Editor
                 EditorUtility.DisplayDialog("Uplink",
                     ok
                         ? $"The native library is found (ABI {abi}) and works: a new key's id is {id}."
-                        : $"The native library is ABI {abi}; this package wants {UplinkClient.PackageAbi}. Build ffi/ from the same uplink-sdk version.",
+                        : $"The native library is ABI {abi}; this package wants {UplinkClient.PackageAbi}. Build ffi/ from the same sdk version.",
                     "OK");
             }
             catch (DllNotFoundException e)

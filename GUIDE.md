@@ -10,7 +10,7 @@ relays, with the space's automod and roles. A player in the game and a person in
 Unity 2021.3 or later. Package Manager › **+** › **Add package from git URL…**:
 
 ```
-https://github.com/UplinkMessenger/uplink-unity.git
+https://github.com/UplinkMessenger/unity.git
 ```
 
 (or **Add package from disk…** and pick this folder's `package.json`). The native library goes in `Plugins/`:

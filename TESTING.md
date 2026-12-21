@@ -10,13 +10,13 @@ in C against a local relay on a Mac. This is the order to try it in, and what sh
   .NET Standard 2.1 (`Marshal.PtrToStringUTF8`).
 - **Rust** from rustup.rs (the default `x86_64-pc-windows-msvc` toolchain), and the **Visual Studio Build Tools** with
   "Desktop development with C++" (the TLS code, `ring`, compiles C).
-- **Git**, and both repos side by side: `uplink-sdk` (branch `game-engines`) and this one.
+- **Git**, and both repos side by side: `sdk` (branch `game-engines`) and this one.
 - Optional, for two players on one machine: **Dart** (for a local relay) and a second Unity editor or a built player.
 
 ## 2. Build the native library
 
 ```powershell
-cd uplink-sdk
+cd sdk
 git checkout game-engines
 cargo build -p uplink-ffi --release
 ```
@@ -38,8 +38,8 @@ It should end with `OK`. (A relay: from the Uplink app's `relay/`,
 
 ## 3. Put the library in the package and install it
 
-1. Copy `uplink.dll` to `uplink-unity\Plugins\Windows\x86_64\uplink.dll`.
-2. Make a new 3D project. Package Manager › **+** › **Add package from disk…** › `uplink-unity\package.json`.
+1. Copy `uplink.dll` to `unity\Plugins\Windows\x86_64\uplink.dll`.
+2. Make a new 3D project. Package Manager › **+** › **Add package from disk…** › `unity\package.json`.
    Install from disk first: the package is then editable, so Unity makes the `.meta` for the new DLL itself, and the
    package's `UplinkNativeImporter` sets it to Editor + Windows x64.
 3. Check the DLL's import settings (select it under Packages › Uplink › Plugins): **Editor** and **Standalone Windows
@@ -74,13 +74,13 @@ What to look at if something is off: the Console (every failure is logged or sho
 ## 5. WebGL (later)
 
 See `Samples~/WebGLTemplate/README.md`: the template, a bundled `uplink-sdk.js` beside it, served over HTTPS or
-localhost. Its voice needs the TypeScript SDK's `SpaceCall` (branch `claude/voice` of uplink-sdk until merged).
+localhost. Its voice needs the TypeScript SDK's `SpaceCall` (branch `claude/voice` of sdk until merged).
 
 ## What is stubbed or unknown
 
 - **Voice sound (stubbed in the native library):** nothing is sent to or heard from anyone else. Call presence is
   real: who is in the call, their names, mute flags and a moderator's mute. In the Uplink app a game player in the call
-  shows as connecting, then stuck. Real sound needs WebRTC and Opus in the Rust core (`ffi/README.md` in uplink-sdk);
+  shows as connecting, then stuck. Real sound needs WebRTC and Opus in the Rust core (`ffi/README.md` in sdk);
   the C# doesn't change for it.
 - **Unknown: the streamed `AudioClip`** in `UplinkVoiceSpeaker`. Unity reads streamed clips ahead, so there may be a
   delay of a few hundred milliseconds, and the reader may be called before the speaker is bound. If the delay is bad, the
