@@ -91,7 +91,7 @@ localhost. Its voice needs the TypeScript SDK's `SpaceCall` (branch `claude/voic
   `UplinkChatSample` to an empty GameObject: it adds everything else, a camera and an AudioListener included.
 - **Install from git:** the native libraries aren't committed yet. A release commits each with its `.meta` (Editor +
   its platform), since a git package is read-only and Unity won't make one.
-- **Keys** are session-only by default. See the [player identity guide](README.md#player-identity) before testing upgrades.
+- **Keys** are session-only by default. See the [player identity guide](GUIDE.md#player-identity) before testing upgrades.
 - **Blocks** are kept only while the client is: set them again on start.
 - Not built or tried: macOS, Linux, iOS, Android players, IL2CPP, and WebGL.
 
